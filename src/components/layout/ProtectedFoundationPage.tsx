@@ -1,0 +1,6 @@
+import { Link } from '@tanstack/react-router'
+import { LayoutDashboard, LockKeyhole } from 'lucide-react'
+import { RequireAuth } from '@/features/auth/RequireAuth'
+import { Card } from '@/components/ui/card'
+
+export function ProtectedFoundationPage({ area }: { area: 'student' | 'admin' }) { return <RequireAuth><main className="min-h-screen bg-slate-50 px-4 py-16 dark:bg-slate-950"><div className="mx-auto max-w-4xl"><div className="mb-8 flex items-center gap-3"><div className="grid size-12 place-items-center rounded-2xl bg-blue-700 text-white"><LayoutDashboard/></div><div><p className="text-sm font-bold text-blue-600">Gatea Foundation</p><h1 className="text-3xl font-black">{area === 'student' ? 'منطقة الطالب' : 'لوحة الإدارة'}</h1></div></div><Card><div className="flex items-start gap-4"><LockKeyhole className="mt-1 text-blue-600"/><div><h2 className="font-extrabold">المسار محمي بالمصادقة</h2><p className="mt-2 leading-7 text-slate-500 dark:text-slate-400">تم تثبيت أساس session persistence وRequireAuth. صلاحيات الأدوار وقواعد RLS ستُبنى في Module 2/4 قبل تفعيل وظائف الإدارة.</p><Link to="/" className="mt-5 inline-block font-bold text-blue-600 hover:underline">العودة للرئيسية</Link></div></div></Card></div></main></RequireAuth> }
